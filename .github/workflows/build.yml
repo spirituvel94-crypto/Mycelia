@@ -3,7 +3,7 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     strategy:
-      matrix: { os: [windows-latest, macos-latest] }
+      matrix: { os: [windows-latest] }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -12,4 +12,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Mycelia-${{ matrix.os }}
-          path: build/My
+          path: build/Mycelia_artefacts/Release
